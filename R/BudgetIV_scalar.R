@@ -128,10 +128,12 @@ budgetIV_scalar <- function(
     bounds_only=TRUE
 ) {
   
+  d_Z <- ncol(beta_y)
   if(is.matrix(beta_y) && is.numeric(beta_y)){ 
     if(nrow(beta_y) == 1){
       
       beta_y <- as.vector(beta_y)
+      d_Z <- 1
     }
     else{
       stop("Argument 'beta_y' must be a vector or a matrix with one row.")
@@ -143,7 +145,7 @@ budgetIV_scalar <- function(
   
   if(is.matrix(beta_phi)){ 
     if(nrow(beta_phi) == 1 && is.numeric(beta_phi)){
-      beta_y <- as.vector(beta_phi)
+      beta_phi <- as.vector(beta_phi)
     }
     else{
       stop("Argument 'beta_phi' must be a vector or a matrix with one row. 
@@ -172,7 +174,6 @@ budgetIV_scalar <- function(
     stop("Argument 'delta_beta_y' must have numeric entries and be input as a matrix or vector.")
   }
   
-  d_Z <- ncol(beta_y)
   
   # Error messages
   if(!is.vector(beta_y)){
@@ -256,7 +257,6 @@ budgetIV_scalar <- function(
     stop("Argument 'bounds_only' must be a single TRUE or FALSE value only.")
   }
   
-  d_Z <- length(beta_y)
   
   tau_intervals_lower <- matrix(nrow = (length(tau_vec)), ncol = d_Z)
   
